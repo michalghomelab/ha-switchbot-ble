@@ -162,8 +162,8 @@ class RgbicwwCeilingLight(RgbicLightBase):
     def preset_frames(self, preset: Preset, brightness: int | None) -> list[str]:
         """The effect at the light's own effect speed (the setting), when known.
 
-        Sending the preset's own speed (250 for most) with every effect undid the
-        effect speed setting, so most effects flashed at full speed (2026-12-14)."""
+        Sending the preset's own speed (100 or 250) with every effect undid the
+        effect speed setting, so a slow effect came back fast (2026-12-14)."""
         if (speed := self.data.get("effect_speed")) is not None:
             preset = replace(preset, rate=speed)
         return super().preset_frames(preset, brightness)
